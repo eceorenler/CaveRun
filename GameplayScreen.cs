@@ -10,17 +10,19 @@ class GameplayScreen
     private ObstacleSpawner obstacleSpawner;
     private bool isGameOver;
 
+    private CharacterData selectedCharacter;
+
     public GameplayScreen(Texture2D pixel, float groundY)
     {
         this.pixel = pixel;
         this.groundY = groundY;
 
-        Reset();
+        
     }
 
     public void Reset()
     {
-        player = new Player(pixel, new Vector2(120, groundY - 110), groundY);
+        player = new Player(pixel, new Vector2(120, groundY - 110), groundY, selectedCharacter);
         obstacleSpawner = new ObstacleSpawner(pixel, groundY);
         
         isGameOver = false;
@@ -51,5 +53,11 @@ class GameplayScreen
         spriteBatch.Draw(pixel, new Rectangle(0, (int)groundY,800,600-(int)groundY), Color.Brown);
         player.Draw(spriteBatch);
         obstacleSpawner.Draw(spriteBatch);
+    }
+
+    public void Start(CharacterData character)
+    {
+        selectedCharacter = character;
+        Reset();
     }
 }

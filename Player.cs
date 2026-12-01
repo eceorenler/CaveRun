@@ -17,13 +17,16 @@ class Player
     private bool isRolling;
     private int rollHeight;
 
+    private CharacterData character;
+
     //constructor with parameters
 
-    public Player(Texture2D texture, Vector2 startPosition, float groundY)
+    public Player(Texture2D texture, Vector2 startPosition, float groundY, CharacterData character)
     {
         this.texture = texture;
         this.position = startPosition;
         this.groundY = groundY;
+        this.character = character;
 
         width = 80;
         height = 110;
@@ -78,7 +81,7 @@ class Player
 
     public void Draw(SpriteBatch spriteBatch)
     {
-        spriteBatch.Draw(texture, GetBounds(), Color.Orange);
+        spriteBatch.Draw(texture, GetBounds(), character.GetColor());
     }
 
     public Rectangle GetBounds() //collider
