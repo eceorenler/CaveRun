@@ -43,8 +43,9 @@ class ScoreManager
         gemCount = 0;
     }
 
-    public void Draw(SpriteBatch spriteBatch, SpriteFont font)
+    public void Draw(SpriteBatch spriteBatch, PixelFont textFont, PixelFont numberFont)
     {
-        spriteBatch.DrawString(font, "GEMS: " + GetGemCount(), new Vector2(20, 45), Color.White);
+        textFont.DrawString(spriteBatch, "GEMS", new Vector2(20, 20), 1f, Color.White);
+        numberFont.DrawString(spriteBatch, GetGemCount().ToString(), new Vector2(20, 44), 1f, Color.White);
     }
 }

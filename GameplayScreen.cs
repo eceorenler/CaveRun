@@ -12,17 +12,18 @@ class GameplayScreen
 
     private CharacterData selectedCharacter;
 
-    private SpriteFont font;
+    private PixelFont textFont;
+    private PixelFont numberFont;
     private ScoreManager scoreManager;
     private int targetDistance; //to reach village
     private bool hasWon;
 
-    public GameplayScreen(Texture2D pixel, float groundY, SpriteFont font)
+    public GameplayScreen(Texture2D pixel, float groundY, PixelFont textFont, PixelFont numberFont)
     {
         this.pixel = pixel;
         this.groundY = groundY;
-        this.font = font;
-
+        this.textFont = textFont;
+        this.numberFont = numberFont;
         scoreManager = new ScoreManager();
         targetDistance = 3000;
         
@@ -82,10 +83,18 @@ class GameplayScreen
         player.Draw(spriteBatch);
         obstacleSpawner.Draw(spriteBatch);
 
-        scoreManager.Draw(spriteBatch, font);
+        scoreManager.Draw(spriteBatch, textFont, numberFont);
 
+        // distance left to home, top right
         int distanceLeft = targetDistance - scoreManager.GetDistance();
-        spriteBatch.DrawString(font,distanceLeft + "m left to Home", new Vector2(640, 20), Color.White);
+        if (distanceLeft < 0)
+        {
+            distanceLeft = 0;
+        }
+        string label = "M TO HOME";
+        string number = distanceLeft.ToString();
+        textFont.DrawString(spriteBatch, label, new Vector2(780 - textFont.MeasureWidth(label, 1f), 20), 1f, Color.White);
+        numberFont.DrawString(spriteBatch, number, new Vector2(780 - numberFont.MeasureWidth(number, 1f), 44), 1f, Color.White);
     }
 
     public void Start(CharacterData character)

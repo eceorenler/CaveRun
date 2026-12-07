@@ -28,6 +28,9 @@ public class Game1 : Game
     private CharacterSelectScreen characterSelectScreen;
     private SpriteFont scoreFont;
 
+    private PixelFont textFont;
+    private PixelFont numberFont;
+
 
     public Game1()
     {
@@ -61,7 +64,12 @@ public class Game1 : Game
         currentState = GameState.CharacterSelect; //since there is no main menu, for testing
 
         scoreFont = Content.Load<SpriteFont>("ScoreFont");
-        gameplayScreen = new GameplayScreen(pixel, groundY, scoreFont);
+        textFont = new PixelFont(Content.Load<Texture2D>("Fonts/font-20x20"), 20, 20, ' ');
+        numberFont = new PixelFont(Content.Load<Texture2D>("Fonts/font-number-40x40"), 40, 40, '0');
+        
+        gameplayScreen = new GameplayScreen(pixel, groundY, textFont, numberFont);
+
+        
        
 
     }
