@@ -26,6 +26,7 @@ public class Game1 : Game
     private GameState currentState;
 
     private CharacterSelectScreen characterSelectScreen;
+    private SpriteFont scoreFont;
 
 
     public Game1()
@@ -42,7 +43,7 @@ public class Game1 : Game
 
     protected override void Initialize()
     {
-        // TODO: Add your initialization logic here
+    
 
         base.Initialize();
     }
@@ -56,11 +57,12 @@ public class Game1 : Game
 
         inputManager = new InputManager();
 
-        gameplayScreen = new GameplayScreen(pixel, groundY);
-
         characterSelectScreen = new CharacterSelectScreen();
         currentState = GameState.CharacterSelect; //since there is no main menu, for testing
 
+        scoreFont = Content.Load<SpriteFont>("ScoreFont");
+        gameplayScreen = new GameplayScreen(pixel, groundY, scoreFont);
+       
 
     }
 
@@ -71,7 +73,6 @@ public class Game1 : Game
 
         inputManager.Update();
 
-
         if (currentState == GameState.CharacterSelect)
         {
             characterSelectScreen.Update(inputManager);
@@ -81,8 +82,8 @@ public class Game1 : Game
                 gameplayScreen.Start(characterSelectScreen.GetSelectedCharacter());
                 currentState = GameState.Playing;
             }
-        
-        } else if (currentState == GameState.Playing)
+        }
+        else if (currentState == GameState.Playing)
         {
             gameplayScreen.Update(gameTime, inputManager);
 
@@ -90,10 +91,14 @@ public class Game1 : Game
             {
                 currentState = GameState.GameOver;
             }
+            else if (gameplayScreen.HasWon())              // c şıkkı: yeni
+            {
+                currentState = GameState.Win;
+            }
         }
-        else if (currentState == GameState.GameOver)
+        else if (currentState == GameState.GameOver || currentState == GameState.Win)   // d şıkkı: bu satır değişti
         {
-            //for testing
+            //for testing, until GameOverScreen is added
             if (inputManager.IsKeyPressed(Keys.R))
             {
                 gameplayScreen.Reset();
@@ -110,12 +115,16 @@ public class Game1 : Game
         {
             GraphicsDevice.Clear(Color.DarkRed);
         }
+        else if (currentState == GameState.Win)
+        {
+            GraphicsDevice.Clear(Color.DarkGreen); //testing
+        }
         else
         {
             GraphicsDevice.Clear(Color.CornflowerBlue);
         }
 
-        // TODO: Add your drawing code here
+        
 
         _spriteBatch.Begin();
         

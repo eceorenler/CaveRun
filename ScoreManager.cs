@@ -45,7 +45,6 @@ class ScoreManager
 
     public void Draw(SpriteBatch spriteBatch, SpriteFont font)
     {
-        spriteBatch.DrawString(font, "SCORE: " + GetScore(), new Vector2(20, 20), Color.White);
         spriteBatch.DrawString(font, "GEMS: " + GetGemCount(), new Vector2(20, 45), Color.White);
     }
 }
