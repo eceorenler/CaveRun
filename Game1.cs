@@ -76,14 +76,21 @@ public class Game1 : Game
         Texture2D tileset = Content.Load<Texture2D>("Backgrounds/tileset-1");
         
         ObstacleType[] obstacleTypes = new ObstacleType[6];
-        obstacleTypes[0] = new ObstacleType(tileset, new Rectangle(551, 150, 25, 42), 1, 1.5f, false, false, 30, 55); // tooth
-        obstacleTypes[1] = new ObstacleType(Content.Load<Texture2D>("Items/57"), new Rectangle(0, 0, 38, 29), 1, 1.5f, false, false, 50, 40); // skull
-        obstacleTypes[2] = new ObstacleType(Content.Load<Texture2D>("Enemies/turtle-2"), new Rectangle(0, 0, 60, 38), 5, 1.5f, false, false, 70, 45);
-        obstacleTypes[3] = new ObstacleType(Content.Load<Texture2D>("Enemies/plant-1"), new Rectangle(0, 0, 135, 85), 6, 1f, false, true, 45, 55);
-        obstacleTypes[4] = new ObstacleType(Content.Load<Texture2D>("Enemies/pterodactyl-2"), new Rectangle(126, 226, 126, 113), 2, 1f, true, true, 90, 40);
-        obstacleTypes[5] = new ObstacleType(Content.Load<Texture2D>("Enemies/bat-1"), new Rectangle(0, 0, 51, 57), 2, 1.5f, true, false, 50, 45);
-        
-        gameplayScreen = new GameplayScreen(pixel, groundY, textFont, numberFont, obstacleTypes);
+        obstacleTypes[0] = new ObstacleType(tileset, new Rectangle(551, 150, 25, 42), 1, 2f, false, false, 40, 75); // tooth
+        obstacleTypes[1] = new ObstacleType(Content.Load<Texture2D>("Items/57"), new Rectangle(0, 0, 38, 29), 1, 2f, false, false, 68, 52); // skull
+        obstacleTypes[2] = new ObstacleType(Content.Load<Texture2D>("Enemies/turtle-2"), new Rectangle(0, 0, 60, 38), 5, 2f, false, false, 95, 60);
+        obstacleTypes[3] = new ObstacleType(Content.Load<Texture2D>("Enemies/plant-1"), new Rectangle(0, 0, 135, 85), 6, 1.5f, false, true, 60, 75);
+        obstacleTypes[4] = new ObstacleType(Content.Load<Texture2D>("Enemies/pterodactyl-2"), new Rectangle(126, 226, 126, 113), 2, 1.5f, true, true, 120, 55);
+        obstacleTypes[5] = new ObstacleType(Content.Load<Texture2D>("Enemies/bat-1"), new Rectangle(0, 0, 51, 57), 2, 2f, true, false, 65, 60);
+                
+
+        Background background = new Background(
+        Content.Load<Texture2D>("Backgrounds/sky-1"),
+        Content.Load<Texture2D>("Backgrounds/mountain-1"),
+        Content.Load<Texture2D>("Backgrounds/forest-1"));
+
+
+        gameplayScreen = new GameplayScreen(pixel, groundY, textFont, numberFont, obstacleTypes, tileset, background);
 
         
        

@@ -15,17 +15,25 @@ class GameplayScreen
     private PixelFont textFont;
     private PixelFont numberFont;
     private ObstacleType[] obstacleTypes;
+
+     private Ground ground;
+     private Background background;
     private ScoreManager scoreManager;
     private int targetDistance; //to reach village
     private bool hasWon;
 
-    public GameplayScreen(Texture2D pixel, float groundY, PixelFont textFont, PixelFont numberFont, ObstacleType[] obstacleTypes)
+
+
+    public GameplayScreen(Texture2D pixel, float groundY, PixelFont textFont, PixelFont numberFont, ObstacleType[] obstacleTypes, Texture2D tileset, Background background)
     {
         this.pixel = pixel;
         this.groundY = groundY;
         this.textFont = textFont;
         this.numberFont = numberFont;
+
         this.obstacleTypes = obstacleTypes;
+        ground = new Ground(tileset, groundY);
+        this.background = background;
 
         scoreManager = new ScoreManager();
         targetDistance = 3000;
@@ -50,6 +58,7 @@ class GameplayScreen
         {
             player.Update(gameTime, input);
             obstacleSpawner.Update(gameTime);
+            ground.Update(obstacleSpawner.GetSpeed());
 
             scoreManager.AddDistance(obstacleSpawner.GetSpeed()); //take how much the world moved as the distance of the player
 
@@ -81,8 +90,10 @@ class GameplayScreen
     }
 
     public void Draw(SpriteBatch spriteBatch)
-    {
-        spriteBatch.Draw(pixel, new Rectangle(0, (int)groundY,800,600-(int)groundY), Color.Brown);
+    {   
+        background.Draw(spriteBatch);
+        ground.Draw(spriteBatch);
+
         player.Draw(spriteBatch);
         obstacleSpawner.Draw(spriteBatch);
 
