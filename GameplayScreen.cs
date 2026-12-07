@@ -14,16 +14,19 @@ class GameplayScreen
 
     private PixelFont textFont;
     private PixelFont numberFont;
+    private ObstacleType[] obstacleTypes;
     private ScoreManager scoreManager;
     private int targetDistance; //to reach village
     private bool hasWon;
 
-    public GameplayScreen(Texture2D pixel, float groundY, PixelFont textFont, PixelFont numberFont)
+    public GameplayScreen(Texture2D pixel, float groundY, PixelFont textFont, PixelFont numberFont, ObstacleType[] obstacleTypes)
     {
         this.pixel = pixel;
         this.groundY = groundY;
         this.textFont = textFont;
         this.numberFont = numberFont;
+        this.obstacleTypes = obstacleTypes;
+
         scoreManager = new ScoreManager();
         targetDistance = 3000;
         
@@ -32,7 +35,7 @@ class GameplayScreen
     public void Reset()
     {
         player = new Player(pixel, new Vector2(120, groundY - 110), groundY, selectedCharacter);
-        obstacleSpawner = new ObstacleSpawner(pixel, groundY);
+        obstacleSpawner = new ObstacleSpawner(obstacleTypes, groundY);
         
         isGameOver = false;
 

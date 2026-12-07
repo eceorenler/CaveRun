@@ -6,7 +6,7 @@ using Microsoft.Xna.Framework.Graphics;
 class ObstacleSpawner
 {
     private List<Obstacle> obstacles;
-    private Texture2D texture;
+    private ObstacleType[] obstacleTypes;
     private float groundY;
     private Random random;
 
@@ -18,9 +18,9 @@ class ObstacleSpawner
     private float minGap;
     private float maxGap;
 
-    public ObstacleSpawner(Texture2D texture, float groundY)
+    public ObstacleSpawner( ObstacleType[] obstacleTypes, float groundY)
     {
-        this.texture = texture;
+        this.obstacleTypes = obstacleTypes;
         this.groundY = groundY;
 
         obstacles = new List<Obstacle>();
@@ -57,7 +57,7 @@ class ObstacleSpawner
 
         for (int i = obstacles.Count - 1; i >= 0; i--)
         {
-            obstacles[i].Update(currentSpeed);
+            obstacles[i].Update(gameTime, currentSpeed);
 
             if (obstacles[i].IsOffScreen())
             {
@@ -67,10 +67,11 @@ class ObstacleSpawner
     }
 
     private void SpawnObstacle()
-    {
-        bool isFlying = random.Next(0, 10) < 4;
-        obstacles.Add(new Obstacle(texture, 820, groundY, isFlying));
-    }
+{
+    //pick a random obstacle type (2 of 6 are flying)
+    ObstacleType type = obstacleTypes[random.Next(0, obstacleTypes.Length)];
+    obstacles.Add(new Obstacle(type, 820, groundY));
+}
 
     public bool CheckCollision(Rectangle playerBounds)
     {

@@ -19,6 +19,9 @@ class Player
 
     private CharacterData character;
 
+    private Animation runAnimation;
+    private Animation rollAnimation;
+
     //constructor with parameters
 
     public Player(Texture2D texture, Vector2 startPosition, float groundY, CharacterData character)
@@ -37,6 +40,9 @@ class Player
 
         isRolling = false;
         rollHeight = 55;
+
+        runAnimation = new Animation(character.GetRunStart(), 8, 0.08f);
+        rollAnimation = new Animation(character.GetRollStart(), 3, 0.1f);
     }
     
     public void Update(GameTime gameTime, InputManager input)
@@ -70,6 +76,16 @@ class Player
             velocity = 0;
             isOnGround = true;
         }
+
+        //animations
+        if (isRolling)
+        {
+            rollAnimation.Update(gameTime);
+        }
+        else
+        {
+            runAnimation.Update(gameTime);
+        }
     }
 
     public void Jump()
@@ -81,7 +97,35 @@ class Player
 
     public void Draw(SpriteBatch spriteBatch)
     {
-        spriteBatch.Draw(texture, GetBounds(), character.GetColor());
+        // choose the frame
+        int frame;
+        if (isRolling)
+        {
+            frame = rollAnimation.GetFrame();
+        }
+        else if (!isOnGround)
+        {
+            frame = character.GetJumpFrame();
+        }
+        else
+        {
+            frame = runAnimation.GetFrame();
+        }
+
+        Rectangle source = character.GetSourceRectangle(frame);
+        float scale = 2f;
+
+        //move sprite down a little
+        int footSpace = 12;
+
+        // center the sprite and put its bottom on the ground
+        Vector2 drawPosition = new Vector2(
+            position.X + width / 2 - source.Width * scale / 2,
+            position.Y + height - source.Height * scale + footSpace);
+
+        spriteBatch.Draw(character.GetTexture(), drawPosition, source, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
+
+        spriteBatch.Draw(texture, GetBounds(), Color.Red * 0.4f); //for testing
     }
 
     public Rectangle GetBounds() //collider
