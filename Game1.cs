@@ -21,6 +21,7 @@ public class Game1 : Game
     private float groundY = 480;
 
     private InputManager inputManager;
+    private AudioManager audioManager;
 
     private GameplayScreen gameplayScreen;
     private GameState currentState;
@@ -60,6 +61,9 @@ public class Game1 : Game
 
         inputManager = new InputManager();
 
+        audioManager = new AudioManager(Content);
+        audioManager.PlayMenuMusic();
+
         characterSelectScreen = new CharacterSelectScreen(
             Content.Load<Texture2D>("Characters/caverman-2"),
             Content.Load<Texture2D>("Characters/girl-2"),
@@ -90,7 +94,7 @@ public class Game1 : Game
         Content.Load<Texture2D>("Backgrounds/forest-1"));
 
 
-        gameplayScreen = new GameplayScreen(pixel, groundY, textFont, numberFont, obstacleTypes, tileset, background);
+        gameplayScreen = new GameplayScreen(pixel, groundY, textFont, numberFont, obstacleTypes, tileset, background, audioManager);
 
         
        
@@ -108,8 +112,15 @@ public class Game1 : Game
         {
             characterSelectScreen.Update(inputManager);
 
+            if (inputManager.IsKeyPressed(Keys.Left) || inputManager.IsKeyPressed(Keys.Right))
+            {
+                audioManager.PlayMenuMove();
+            }
+
             if (characterSelectScreen.IsConfirmed())
             {
+                audioManager.PlayMenuConfirm();
+                audioManager.PlayGameMusic();
                 gameplayScreen.Start(characterSelectScreen.GetSelectedCharacter());
                 currentState = GameState.Playing;
             }
@@ -120,18 +131,24 @@ public class Game1 : Game
 
             if (gameplayScreen.IsGameOver())
             {
+                audioManager.StopMusic();
+                audioManager.PlayHit();
+                audioManager.PlayLose();
                 currentState = GameState.GameOver;
             }
-            else if (gameplayScreen.HasWon())              // c şıkkı: yeni
+            else if (gameplayScreen.HasWon())
             {
+                audioManager.StopMusic();
+                audioManager.PlayWin();
                 currentState = GameState.Win;
             }
         }
-        else if (currentState == GameState.GameOver || currentState == GameState.Win)   // d şıkkı: bu satır değişti
+        else if (currentState == GameState.GameOver || currentState == GameState.Win)
         {
             //for testing, until GameOverScreen is added
             if (inputManager.IsKeyPressed(Keys.R))
             {
+                audioManager.PlayGameMusic();
                 gameplayScreen.Reset();
                 currentState = GameState.Playing;
             }

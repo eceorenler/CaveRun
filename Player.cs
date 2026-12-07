@@ -22,14 +22,17 @@ class Player
     private Animation runAnimation;
     private Animation rollAnimation;
 
+    private AudioManager audio;
+
     //constructor with parameters
 
-    public Player(Texture2D texture, Vector2 startPosition, float groundY, CharacterData character)
+    public Player(Texture2D texture, Vector2 startPosition, float groundY, CharacterData character, AudioManager audio)
     {
         this.texture = texture;
         this.position = startPosition;
         this.groundY = groundY;
         this.character = character;
+        this.audio = audio;
 
         width = 80;
         height = 110;
@@ -54,6 +57,8 @@ class Player
         }
 
         //roll
+        bool wasRolling = isRolling;
+
         if (input.IsRollHeld() && isOnGround)
         {
             isRolling = true;
@@ -61,6 +66,12 @@ class Player
         else
         {
             isRolling = false;
+        }
+
+        // sound only when the roll starts
+        if (isRolling && !wasRolling)
+        {
+            audio.PlayRoll();
         }
         
         //gravity
@@ -92,6 +103,7 @@ class Player
     {
         velocity = jumpStrength;
         isOnGround = false;
+        audio.PlayJump();
     }
 
 
@@ -125,7 +137,7 @@ class Player
 
         spriteBatch.Draw(character.GetTexture(), drawPosition, source, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
 
-        spriteBatch.Draw(texture, GetBounds(), Color.Red * 0.4f); //for testing
+        //spriteBatch.Draw(texture, GetBounds(), Color.Red * 0.4f); //for testing
     }
 
     public Rectangle GetBounds() //collider

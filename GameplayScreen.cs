@@ -18,13 +18,14 @@ class GameplayScreen
 
      private Ground ground;
      private Background background;
+     private AudioManager audio;
     private ScoreManager scoreManager;
     private int targetDistance; //to reach village
     private bool hasWon;
 
 
 
-    public GameplayScreen(Texture2D pixel, float groundY, PixelFont textFont, PixelFont numberFont, ObstacleType[] obstacleTypes, Texture2D tileset, Background background)
+    public GameplayScreen(Texture2D pixel, float groundY, PixelFont textFont, PixelFont numberFont, ObstacleType[] obstacleTypes, Texture2D tileset, Background background, AudioManager audio)
     {
         this.pixel = pixel;
         this.groundY = groundY;
@@ -34,6 +35,7 @@ class GameplayScreen
         this.obstacleTypes = obstacleTypes;
         ground = new Ground(tileset, groundY);
         this.background = background;
+        this.audio = audio;
 
         scoreManager = new ScoreManager();
         targetDistance = 3000;
@@ -42,7 +44,7 @@ class GameplayScreen
 
     public void Reset()
     {
-        player = new Player(pixel, new Vector2(120, groundY - 110), groundY, selectedCharacter);
+        player = new Player(pixel, new Vector2(120, groundY - 110), groundY, selectedCharacter, audio);
         obstacleSpawner = new ObstacleSpawner(obstacleTypes, groundY);
         
         isGameOver = false;
