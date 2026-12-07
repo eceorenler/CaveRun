@@ -25,6 +25,8 @@ public class Game1 : Game
     private GameplayScreen gameplayScreen;
     private GameState currentState;
 
+    private CharacterSelectScreen characterSelectScreen;
+
 
     public Game1()
     {
@@ -55,7 +57,9 @@ public class Game1 : Game
         inputManager = new InputManager();
 
         gameplayScreen = new GameplayScreen(pixel, groundY);
-        currentState = GameState.Playing; //since there is no main menu, for testing
+
+        characterSelectScreen = new CharacterSelectScreen();
+        currentState = GameState.CharacterSelect; //since there is no main menu, for testing
 
 
     }
@@ -67,7 +71,18 @@ public class Game1 : Game
 
         inputManager.Update();
 
-        if (currentState == GameState.Playing)
+
+        if (currentState == GameState.CharacterSelect)
+        {
+            characterSelectScreen.Update(inputManager);
+
+            if (characterSelectScreen.IsConfirmed())
+            {
+                gameplayScreen.Start(characterSelectScreen.GetSelectedCharacter());
+                currentState = GameState.Playing;
+            }
+        
+        } else if (currentState == GameState.Playing)
         {
             gameplayScreen.Update(gameTime, inputManager);
 
@@ -104,7 +119,15 @@ public class Game1 : Game
 
         _spriteBatch.Begin();
         
-        gameplayScreen.Draw(_spriteBatch);
+        if (currentState == GameState.CharacterSelect)
+        {
+            characterSelectScreen.Draw(_spriteBatch, pixel);
+        }
+        else
+        {
+            gameplayScreen.Draw(_spriteBatch);
+        }
+
 
         _spriteBatch.End();
 
