@@ -44,7 +44,7 @@ class Player
         isRolling = false;
         rollHeight = 55;
 
-        runAnimation = new Animation(character.GetRunStart(), 8, 0.08f);
+        runAnimation = new Animation(character.GetRunStart(), 6, 0.08f);
         rollAnimation = new Animation(character.GetRollStart(), 3, 0.1f);
     }
     

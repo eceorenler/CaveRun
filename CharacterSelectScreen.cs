@@ -13,10 +13,10 @@ class CharacterSelectScreen
         characters = new CharacterData[4];
 
         
-        characters[0] = new CharacterData("Caveman", Color.Orange,  cavemanTexture, 97,  71, 6, 17, 21);
-        characters[1] = new CharacterData("Girl",    Color.HotPink, girlTexture,    99,  74, 6, 14, 18);
-        characters[2] = new CharacterData("Lion",    Color.Gold,    lionTexture,    120, 83, 6, 14, 18);
-        characters[3] = new CharacterData("Egg",     Color.White,   eggTexture,     107, 71, 6, 14, 18);
+        characters[0] = new CharacterData("Caveman", Color.Orange,  cavemanTexture, 97,  71, 7, 17, 21);
+        characters[1] = new CharacterData("Girl",    Color.HotPink, girlTexture,    99,  74, 5, 14, 18);
+        characters[2] = new CharacterData("Lion",    Color.Gold,    lionTexture,    120, 83, 5, 14, 18);
+        characters[3] = new CharacterData("Egg",     Color.White,   eggTexture,     107, 71, 5, 14, 18);
 
         selectedIndex = 0;
         isConfirmed = false;
