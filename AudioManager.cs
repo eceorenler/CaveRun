@@ -2,13 +2,14 @@ using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Media;
 
+//loads and plays all music and sfx
 class AudioManager
 {
-    // music (only one can play at a time)
+    //music (only one can play at a time)
     private Song menuMusic;
     private Song gameMusic;
 
-    // short sounds
+    //short sounds
     private SoundEffect jumpSound;
     private SoundEffect rollSound;
     private SoundEffect hitSound;
@@ -34,13 +35,13 @@ class AudioManager
         menuMoveSound = content.Load<SoundEffect>("Audio/click1");
         menuConfirmSound = content.Load<SoundEffect>("Audio/click2");
 
-        MediaPlayer.IsRepeating = true; // music loops
-        MediaPlayer.Volume = 0.5f;      // music should not be louder than the sounds
+        MediaPlayer.IsRepeating = true; //music loops
+        MediaPlayer.Volume = 0.5f;      //music should not be louder than the sounds
     }
 
     private void PlaySong(Song song)
     {
-        // stop the old song first
+        //stop the old song first
         if (MediaPlayer.State == MediaState.Playing)
         {
             MediaPlayer.Stop();
@@ -105,6 +106,6 @@ class AudioManager
 
     public void PlayRoar()
     {
-    roarSound.Play();
+        roarSound.Play();
     }
 }

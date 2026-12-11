@@ -1,6 +1,10 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
+using System;
+using System.Collections.Generic;
+
+//one run of the game
 class GameplayScreen
 {
     private Texture2D pixel;
@@ -16,9 +20,9 @@ class GameplayScreen
     private PixelFont numberFont;
     private ObstacleType[] obstacleTypes;
 
-     private Ground ground;
-     private Background background;
-     private AudioManager audio;
+    private Ground ground;
+    private Background background;
+    private AudioManager audio;
     private ScoreManager scoreManager;
     private int targetDistance; //to reach village
     private bool hasWon;
@@ -27,9 +31,13 @@ class GameplayScreen
     private TRex trex;
     private Village village;
 
+    private Texture2D gemTexture;
+    private List<Collectible> gems;
+    private float distanceToNextGem;
+    private Random random;
 
 
-    public GameplayScreen(Texture2D pixel, float groundY, PixelFont textFont, PixelFont numberFont, ObstacleType[] obstacleTypes, Texture2D tileset, Background background, AudioManager audio, Texture2D trexTexture)
+    public GameplayScreen(Texture2D pixel, float groundY, PixelFont textFont, PixelFont numberFont, ObstacleType[] obstacleTypes, Texture2D tileset, Background background, AudioManager audio, Texture2D trexTexture, Texture2D gemTexture)
     {
         this.pixel = pixel;
         this.groundY = groundY;
@@ -43,17 +51,23 @@ class GameplayScreen
         this.trexTexture = trexTexture;
         village = new Village(tileset, groundY);
 
+        this.gemTexture = gemTexture;
+        random = new Random();
+
         scoreManager = new ScoreManager();
         targetDistance = 3000;
-        
+
     }
 
-    public void Reset()
+    public void Reset() //starts the new run with the same character
     {
         player = new Player(pixel, new Vector2(200, groundY - 110), groundY, selectedCharacter, audio);
         obstacleSpawner = new ObstacleSpawner(obstacleTypes, groundY);
-        
+
         trex = new TRex(trexTexture, groundY);
+
+        gems = new List<Collectible>();
+        distanceToNextGem = 300;
 
         isGameOver = false;
 
@@ -72,6 +86,32 @@ class GameplayScreen
 
             trex.Update(gameTime);
 
+            //gems
+            distanceToNextGem -= obstacleSpawner.GetSpeed();
+            if (distanceToNextGem <= 0)
+            {
+                gems.Add(new Collectible(gemTexture, 820, groundY - 180)); // in the air, a small jump takes it
+                distanceToNextGem = 600 + (float)random.NextDouble() * 800;
+            }
+
+            for (int i = gems.Count - 1; i >= 0; i--)
+            {
+                gems[i].Update(obstacleSpawner.GetSpeed());
+
+                //player touches the gem
+                if (player.GetBounds().Intersects(gems[i].GetBounds()))
+                {
+                    gems[i].Collect();
+                    scoreManager.AddGem();
+                    audio.PlayPickup();
+                }
+
+                if (gems[i].IsCollected() || gems[i].IsOffScreen())
+                {
+                    gems.RemoveAt(i);
+                }
+            }
+
             //no new obstacles in last 100m
             if (targetDistance - scoreManager.GetDistance() < 100)
             {
@@ -86,7 +126,7 @@ class GameplayScreen
                 trex.Roar();
             }
 
-            if(scoreManager.GetDistance() >= targetDistance)
+            if (scoreManager.GetDistance() >= targetDistance) //reached the village
             {
                 hasWon = true;
             }
@@ -109,7 +149,7 @@ class GameplayScreen
     }
 
     public void Draw(SpriteBatch spriteBatch)
-{
+    {
         background.Draw(spriteBatch);
         ground.Draw(spriteBatch);
 
@@ -118,6 +158,12 @@ class GameplayScreen
         village.Draw(spriteBatch, villageX);
 
         obstacleSpawner.Draw(spriteBatch);
+
+        foreach (Collectible gem in gems)
+        {
+            gem.Draw(spriteBatch);
+        }
+
         player.Draw(spriteBatch);
         trex.Draw(spriteBatch);
 

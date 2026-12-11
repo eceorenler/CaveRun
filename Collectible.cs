@@ -1,6 +1,7 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
+//gem that player can collect for extra points
 class Collectible
 {
     private Texture2D texture;
@@ -13,11 +14,12 @@ class Collectible
     {
         this.texture = texture;
         position = new Vector2(x, y);
-        width = 24;
-        height = 24;
+        width = 32;
+        height = 16;
         isCollected = false;
     }
 
+    //moves the gem left with the game speed
     public void Update(float speed)
     {
         position.X -= speed;
@@ -35,9 +37,10 @@ class Collectible
 
     public bool IsOffScreen()
     {
-        return position.X + width <0;
+        return position.X + width < 0;
     }
 
+    //for collision
     public Rectangle GetBounds()
     {
         return new Rectangle((int)position.X, (int)position.Y, width, height);
@@ -47,7 +50,7 @@ class Collectible
     {
         if (isCollected == false)
         {
-            spriteBatch.Draw(texture, GetBounds(), Color.Gold);
+            spriteBatch.Draw(texture, GetBounds(), Color.White);
         }
     }
 }

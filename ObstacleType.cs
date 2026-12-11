@@ -9,7 +9,7 @@ class ObstacleType
     private int frameCount;
     private float scale;
     private bool isFlying;
-    private bool isFlipped; // some sprites look to the right, we turn them to the player
+    private bool isFlipped; //some sprites look to the right
     private int hitboxWidth;
     private int hitboxHeight;
 

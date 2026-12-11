@@ -1,7 +1,7 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
-//for story only
+//for story only: chases the player on the screen.
 class TRex
 {
     private Texture2D texture;
@@ -39,7 +39,7 @@ class TRex
     public void Roar()
     {
         isRoaring = true;
-        position.X = -110; 
+        position.X = -110;
     }
 
     public void Draw(SpriteBatch spriteBatch)

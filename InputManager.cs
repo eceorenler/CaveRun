@@ -1,5 +1,6 @@
 using Microsoft.Xna.Framework.Input;
 
+//reads the keyboard every frame
 class InputManager
 {
     private KeyboardState currentKeyboard;
@@ -17,13 +18,13 @@ class InputManager
         currentKeyboard = Keyboard.GetState();
     }
 
-    //for holding the button
+    //true while the key is held down
     public bool IsKeyDown(Keys key)
     {
         return currentKeyboard.IsKeyDown(key);
     }
 
-    
+
     public bool IsKeyPressed(Keys key)
     {
         return currentKeyboard.IsKeyDown(key) && previousKeyboard.IsKeyUp(key);
