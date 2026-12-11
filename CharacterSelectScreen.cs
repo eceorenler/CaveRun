@@ -8,14 +8,15 @@ class CharacterSelectScreen
     private int selectedIndex;
     private bool isConfirmed;
 
-    public CharacterSelectScreen()
+   public CharacterSelectScreen(Texture2D cavemanTexture, Texture2D girlTexture, Texture2D lionTexture, Texture2D eggTexture)
     {
         characters = new CharacterData[4];
 
-        characters[0] = new CharacterData("Caveman", Color.Orange);
-        characters[1] = new CharacterData("Girl", Color.HotPink);
-        characters[2] = new CharacterData("Lion", Color.Gold);
-        characters[3] = new CharacterData("Egg", Color.White);
+        
+        characters[0] = new CharacterData("Caveman", Color.Orange,  cavemanTexture, 97,  71, 6, 17, 21);
+        characters[1] = new CharacterData("Girl",    Color.HotPink, girlTexture,    99,  74, 6, 14, 18);
+        characters[2] = new CharacterData("Lion",    Color.Gold,    lionTexture,    120, 83, 6, 14, 18);
+        characters[3] = new CharacterData("Egg",     Color.White,   eggTexture,     107, 71, 6, 14, 18);
 
         selectedIndex = 0;
         isConfirmed = false;
