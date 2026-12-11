@@ -7,24 +7,29 @@ class CharacterSelectScreen
     private CharacterData[] characters;
     private int selectedIndex;
     private bool isConfirmed;
+    private Animation idleAnimation;
 
    public CharacterSelectScreen(Texture2D cavemanTexture, Texture2D girlTexture, Texture2D lionTexture, Texture2D eggTexture)
     {
         characters = new CharacterData[4];
 
         
-        characters[0] = new CharacterData("Caveman", Color.Orange,  cavemanTexture, 97,  71, 6, 17, 21);
-        characters[1] = new CharacterData("Girl",    Color.HotPink, girlTexture,    99,  74, 6, 14, 18);
-        characters[2] = new CharacterData("Lion",    Color.Gold,    lionTexture,    120, 83, 6, 14, 18);
-        characters[3] = new CharacterData("Egg",     Color.White,   eggTexture,     107, 71, 6, 14, 18);
+        characters[0] = new CharacterData("Caveman", Color.Orange,  cavemanTexture, 97,  71, 7, 17, 21);
+        characters[1] = new CharacterData("Girl",    Color.HotPink, girlTexture,    99,  74, 5, 14, 18);
+        characters[2] = new CharacterData("Lion",    Color.Gold,    lionTexture,    120, 83, 5, 14, 18);
+        characters[3] = new CharacterData("Egg",     Color.White,   eggTexture,     107, 71, 5, 14, 18);
 
         selectedIndex = 0;
         isConfirmed = false;
 
+        idleAnimation = new Animation(0, 6, 0.12f); //idle frames
+
     }
 
-    public void Update(InputManager input)
+    public void Update(GameTime gameTime, InputManager input)
     {
+        idleAnimation.Update(gameTime);
+
         if (input.IsKeyPressed(Keys.Right))
         {
             selectedIndex++;
@@ -69,13 +74,17 @@ class CharacterSelectScreen
         isConfirmed = false;
     }
     
-    public void Draw(SpriteBatch spriteBatch, Texture2D pixel)
+    public void Draw(SpriteBatch spriteBatch, Texture2D pixel, PixelFont font)
     {
-        int boxWidth = 120;
-        int boxHeight = 160;
-        int gap = 40;
+        string title = "CHOOSE YOUR CHARACTER";
+        font.DrawString(spriteBatch, title, new Vector2(400 - font.MeasureWidth(title, 1f) / 2, 120), 1f, Color.White);
+
+        int boxWidth = 160;
+        int boxHeight = 180;
+        int gap = 20;
         int startX = (800 - (4 * boxWidth + 3 * gap)) / 2;
-        int y = 220;
+        int y = 190;
+        float scale = 1.5f;
 
         for (int i = 0; i < characters.Length; i++)
         {
@@ -87,8 +96,28 @@ class CharacterSelectScreen
                 spriteBatch.Draw(pixel, new Rectangle(x - 6, y - 6, boxWidth + 12, boxHeight + 12), Color.Yellow);
             }
 
-            spriteBatch.Draw(pixel, new Rectangle(x, y, boxWidth, boxHeight), characters[i].GetColor());
+            spriteBatch.Draw(pixel, new Rectangle(x, y, boxWidth, boxHeight), Color.Black * 0.5f);
+            //only the selected character moves
+            int frame = 0;
+            if (i == selectedIndex)
+            {
+                frame = idleAnimation.GetFrame();
+            }
+
+            //character in the middle of the box
+            Rectangle source = characters[i].GetSourceRectangle(frame);
+            Vector2 spritePosition = new Vector2(
+                x + boxWidth / 2 - source.Width * scale / 2,
+                y + boxHeight - 10 - source.Height * scale);
+            spriteBatch.Draw(characters[i].GetTexture(), spritePosition, source, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
+
+            //name under the box
+            string name = characters[i].GetName();
+            font.DrawString(spriteBatch, name, new Vector2(x + boxWidth / 2 - font.MeasureWidth(name, 1f) / 2, y + boxHeight + 15), 1f, Color.White);
         }
+
+        string hint = "ARROWS TO CHOOSE, ENTER TO START";
+        font.DrawString(spriteBatch, hint, new Vector2(400 - font.MeasureWidth(hint, 1f) / 2, 470), 1f, Color.White);
     }
     
 }

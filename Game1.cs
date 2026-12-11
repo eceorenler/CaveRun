@@ -32,6 +32,8 @@ public class Game1 : Game
     private PixelFont textFont;
     private PixelFont numberFont;
 
+    private Background background;
+
 
     public Game1()
     {
@@ -88,13 +90,13 @@ public class Game1 : Game
         obstacleTypes[5] = new ObstacleType(Content.Load<Texture2D>("Enemies/bat-1"), new Rectangle(0, 0, 51, 57), 2, 2f, true, false, 65, 60);
                 
 
-        Background background = new Background(
+        background = new Background(
         Content.Load<Texture2D>("Backgrounds/sky-1"),
         Content.Load<Texture2D>("Backgrounds/mountain-1"),
         Content.Load<Texture2D>("Backgrounds/forest-1"));
 
 
-        gameplayScreen = new GameplayScreen(pixel, groundY, textFont, numberFont, obstacleTypes, tileset, background, audioManager);
+        gameplayScreen = new GameplayScreen(pixel, groundY, textFont, numberFont, obstacleTypes, tileset, background, audioManager, Content.Load<Texture2D>("Enemies/tyrannosaurus-1"));
 
         
        
@@ -110,7 +112,7 @@ public class Game1 : Game
 
         if (currentState == GameState.CharacterSelect)
         {
-            characterSelectScreen.Update(inputManager);
+            characterSelectScreen.Update(gameTime,inputManager);
 
             if (inputManager.IsKeyPressed(Keys.Left) || inputManager.IsKeyPressed(Keys.Right))
             {
@@ -133,6 +135,7 @@ public class Game1 : Game
             {
                 audioManager.StopMusic();
                 audioManager.PlayHit();
+                audioManager.PlayRoar();
                 audioManager.PlayLose();
                 currentState = GameState.GameOver;
             }
@@ -177,8 +180,9 @@ public class Game1 : Game
         _spriteBatch.Begin(samplerState: SamplerState.PointClamp); //for resizing properly
         
         if (currentState == GameState.CharacterSelect)
-        {
-            characterSelectScreen.Draw(_spriteBatch, pixel);
+        {   
+            background.Draw(_spriteBatch);
+            characterSelectScreen.Draw(_spriteBatch, pixel, textFont);
         }
         else
         {

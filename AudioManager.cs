@@ -17,6 +17,7 @@ class AudioManager
     private SoundEffect loseSound;
     private SoundEffect menuMoveSound;
     private SoundEffect menuConfirmSound;
+    private SoundEffect roarSound;
 
     public AudioManager(ContentManager content)
     {
@@ -26,6 +27,7 @@ class AudioManager
         jumpSound = content.Load<SoundEffect>("Audio/jump");
         rollSound = content.Load<SoundEffect>("Audio/roll");
         hitSound = content.Load<SoundEffect>("Audio/hit-1");
+        roarSound = content.Load<SoundEffect>("Audio/roar");
         pickupSound = content.Load<SoundEffect>("Audio/pickup");
         winSound = content.Load<SoundEffect>("Audio/win");
         loseSound = content.Load<SoundEffect>("Audio/lose");
@@ -99,5 +101,10 @@ class AudioManager
     public void PlayMenuConfirm()
     {
         menuConfirmSound.Play();
+    }
+
+    public void PlayRoar()
+    {
+    roarSound.Play();
     }
 }
