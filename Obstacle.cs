@@ -1,10 +1,11 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
+//one obstacle on the screen
 class Obstacle
 {
     private ObstacleType type;
-    private Vector2 position; // top left of the hitbox
+    private Vector2 position; //top left of the hitbox
     private int width;
     private int height;
     private Animation animation;
@@ -49,7 +50,7 @@ class Obstacle
         }
         else
         {
-            drawY = position.Y + height - spriteHeight; // bottom of the sprite on the ground
+            drawY = position.Y + height - spriteHeight; //bottom of the sprite on the ground
         }
 
         SpriteEffects effect = SpriteEffects.None;
@@ -68,7 +69,7 @@ class Obstacle
 
     public bool IsOffScreen()
     {
-        // -100 because the sprite can be wider than the hitbox
-        return position.X + width < 90;
+
+        return position.X + width < 90; //trex smashes the obstacle
     }
 }

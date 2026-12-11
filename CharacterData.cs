@@ -1,10 +1,10 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
+//info about one character: sprite sheet & animations
 class CharacterData
 {
     private string name;
-    private Color color; //for testing
     private Texture2D texture;
     private int frameWidth;
     private int frameHeight;
@@ -15,10 +15,9 @@ class CharacterData
     private int jumpFrame;
     private int rollStart;
 
-    public CharacterData(string name, Color color, Texture2D texture, int frameWidth, int frameHeight, int runStart, int jumpFrame, int rollStart)
+    public CharacterData(string name, Texture2D texture, int frameWidth, int frameHeight, int runStart, int jumpFrame, int rollStart)
     {
         this.name = name;
-        this.color = color;
         this.texture = texture;
         this.frameWidth = frameWidth;
         this.frameHeight = frameHeight;
@@ -33,10 +32,6 @@ class CharacterData
         return name;
     }
 
-    public Color GetColor()
-    {
-        return color;
-    }
 
     public Texture2D GetTexture()
     {
@@ -58,7 +53,6 @@ class CharacterData
         return rollStart;
     }
 
-    // part of the sprite sheet for one frame (same idea as PixelFont)
     public Rectangle GetSourceRectangle(int frame)
     {
         int column = frame % columns;

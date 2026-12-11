@@ -27,13 +27,6 @@
 /processorParam:Version=3.8.5.1
 /build:Audio/click2.ogg
 
-#begin Audio/clik3.ogg
-/importer:OggImporter
-/processor:SoundEffectProcessor
-/processorParam:Quality=Best
-/processorParam:Version=3.8.5.1
-/build:Audio/clik3.ogg
-
 #begin Audio/hit-1.wav
 /importer:WavImporter
 /processor:SoundEffectProcessor
@@ -90,27 +83,6 @@
 /processorParam:Version=3.8.5.1
 /build:Audio/roll.ogg
 
-#begin Audio/step1.ogg
-/importer:OggImporter
-/processor:SoundEffectProcessor
-/processorParam:Quality=Best
-/processorParam:Version=3.8.5.1
-/build:Audio/step1.ogg
-
-#begin Audio/step2.ogg
-/importer:OggImporter
-/processor:SoundEffectProcessor
-/processorParam:Quality=Best
-/processorParam:Version=3.8.5.1
-/build:Audio/step2.ogg
-
-#begin Audio/step3.ogg
-/importer:OggImporter
-/processor:SoundEffectProcessor
-/processorParam:Quality=Best
-/processorParam:Version=3.8.5.1
-/build:Audio/step3.ogg
-
 #begin Audio/win.ogg
 /importer:OggImporter
 /processor:SoundEffectProcessor
@@ -156,19 +128,6 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Backgrounds/sky-1.png
-
-#begin Backgrounds/sky-2.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Backgrounds/sky-2.png
 
 #begin Backgrounds/tileset-1.png
 /importer:TextureImporter
@@ -326,19 +285,6 @@
 /processorParam:Version=3.8.5.1
 /build:Fonts/font-number-40x40.png
 
-#begin Fonts/title-font.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:Fonts/title-font.png
-
 #begin Items/39.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -364,12 +310,4 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:Items/57.png
-
-#begin ScoreFont.spritefont
-/importer:FontDescriptionImporter
-/processor:FontDescriptionProcessor
-/processorParam:PremultiplyAlpha=True
-/processorParam:TextureFormat=Compressed
-/processorParam:Version=3.8.5.1
-/build:ScoreFont.spritefont
 

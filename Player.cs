@@ -1,6 +1,7 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
+//the character that player controls
 class Player
 {
     private Texture2D texture;
@@ -47,7 +48,7 @@ class Player
         runAnimation = new Animation(character.GetRunStart(), 6, 0.08f);
         rollAnimation = new Animation(character.GetRollStart(), 3, 0.1f);
     }
-    
+
     public void Update(GameTime gameTime, InputManager input)
     {
         //jump
@@ -73,9 +74,9 @@ class Player
         {
             audio.PlayRoll();
         }
-        
+
         //gravity
-        velocity += gravity; 
+        velocity += gravity;
         position.Y += velocity;
 
 
@@ -99,7 +100,7 @@ class Player
         }
     }
 
-    public void Jump()
+    public void Jump() //negative velocity used for jumping
     {
         velocity = jumpStrength;
         isOnGround = false;
@@ -109,7 +110,7 @@ class Player
 
     public void Draw(SpriteBatch spriteBatch)
     {
-        // choose the frame
+        //choose the frame
         int frame;
         if (isRolling)
         {
@@ -126,18 +127,23 @@ class Player
 
         Rectangle source = character.GetSourceRectangle(frame);
         float scale = 2f;
+        float footSpace = 12;
 
-        //move sprite down a little
-        int footSpace = 12;
+        //the lion image is bigger
+        if (character.GetName() == "Lion")
+        {
+            scale = 1.7f;
+            footSpace = 19;
+        }
 
-        // center the sprite and put its bottom on the ground
+        //center the sprite and put its bottom on the ground
         Vector2 drawPosition = new Vector2(
             position.X + width / 2 - source.Width * scale / 2,
             position.Y + height - source.Height * scale + footSpace);
 
         spriteBatch.Draw(character.GetTexture(), drawPosition, source, Color.White, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
 
-        //spriteBatch.Draw(texture, GetBounds(), Color.Red * 0.4f); //for testing
+        //spriteBatch.Draw(texture, GetBounds(), Color.Red * 0.4f); //for testing, uncomment to see the hitbox
     }
 
     public Rectangle GetBounds() //collider

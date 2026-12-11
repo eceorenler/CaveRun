@@ -2,6 +2,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
+//main menu: game title & press enter
 class TitleScreen
 {
     private bool startPressed;
@@ -9,26 +10,27 @@ class TitleScreen
     {
         startPressed = false;
     }
-    
+
     public void Update(InputManager input)
     {
         startPressed = input.IsKeyPressed(Keys.Enter);
     }
+
+    //Game1 checks this to go to the character select screen
     public bool IsStartPressed()
     {
         return startPressed;
-    
+
     }
-    
-    public void Draw(SpriteBatch spriteBatch, SpriteFont font)
+
+    public void Draw(SpriteBatch spriteBatch, PixelFont font)
     {
-        
-        string title = "CAVE RUN";
-        float titleX = (800 - font.MeasureString(title).X * 3f) / 2;
-        spriteBatch.DrawString(font, title, new Vector2(titleX, 180), Color.White, 0f, Vector2.Zero, 3f, SpriteEffects.None, 0f);
-        
-        string prompt = "Press Enter to start";
-        float promptX = (800 - font.MeasureString(prompt).X) / 2;
-        spriteBatch.DrawString(font, prompt, new Vector2(promptX, 330), Color.White);
+        string title = "CAVE RUN"; //big title
+        float titleX = 400 - font.MeasureWidth(title, 4f) / 2;
+        font.DrawString(spriteBatch, title, new Vector2(titleX, 180), 4f, Color.White);
+
+        string prompt = "PRESS ENTER TO START";
+        float promptX = 400 - font.MeasureWidth(prompt, 1f) / 2;
+        font.DrawString(spriteBatch, prompt, new Vector2(promptX, 330), 1f, Color.White);
     }
 }

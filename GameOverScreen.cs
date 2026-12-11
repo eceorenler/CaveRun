@@ -2,6 +2,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
+//screen the player see at the end of the gameplay
 class GameOverScreen
 {
     private bool hasWon;
@@ -32,27 +33,25 @@ class GameOverScreen
     }
     public bool IsMenuPressed()
     {
-    // TODO 3
-    return menuPressed;
+        return menuPressed;
     }
-    
-    public void Draw(SpriteBatch spriteBatch, SpriteFont font, Texture2D pixel)
+
+    public void Draw(SpriteBatch spriteBatch, PixelFont font, Texture2D pixel)
     {
-        spriteBatch.Draw(pixel, new Rectangle(0, 0, 800, 600), Color.Black * 0.6f);
+        spriteBatch.Draw(pixel, new Rectangle(0, 0, 800, 600), Color.Black * 0.6f); //panel
 
-        string title = hasWon ? " YOU MADE IT " : " GAME OVER "; 
+        //different title and color for winning and losing
+        string title = hasWon ? "YOU MADE IT" : "GAME OVER";
         Color titleColor = hasWon ? Color.Gold : Color.Red;
-        float titleScale = 2f;
-        float titleX = (800 - font.MeasureString(title).X * titleScale) / 2;
-        spriteBatch.DrawString(font, title, new Vector2(titleX, 200), titleColor, 0f, Vector2.Zero, titleScale, SpriteEffects.None, 0f);
+        float titleX = 400 - font.MeasureWidth(title, 3f) / 2;
+        font.DrawString(spriteBatch, title, new Vector2(titleX, 200), 3f, titleColor);
 
-        string scoreText = " SCORE: " + score;
-        float scoreX = (800 - font.MeasureString(scoreText).X) / 2;
-        spriteBatch.DrawString(font, scoreText, new Vector2(scoreX, 300), Color.White);
+        string scoreText = "SCORE: " + score;
+        float scoreX = 400 - font.MeasureWidth(scoreText, 2f) / 2;
+        font.DrawString(spriteBatch, scoreText, new Vector2(scoreX, 300), 2f, Color.White);
 
-        string controlsText = "R: play again  Esc: main menu";
-        float controlsX = (800 - font.MeasureString(controlsText).X) / 2;
-        spriteBatch.DrawString(font, controlsText, new Vector2(controlsX, 400), Color.White);
-
+        string controlsText = "R: PLAY AGAIN   ESC: MAIN MENU";
+        float controlsX = 400 - font.MeasureWidth(controlsText, 1f) / 2;
+        font.DrawString(spriteBatch, controlsText, new Vector2(controlsX, 400), 1f, Color.White);
     }
 }

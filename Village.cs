@@ -1,6 +1,7 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
+//village at the end of the run
 class Village
 {
     private Texture2D tileset;
@@ -21,7 +22,7 @@ class Village
     //x is where the village starts on the screen
     public void Draw(SpriteBatch spriteBatch, float x)
     {
-        
+
         if (x > 800)
         {
             return;

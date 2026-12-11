@@ -19,7 +19,7 @@ class ObstacleSpawner
     private float maxGap;
     private bool canSpawn;
 
-    public ObstacleSpawner( ObstacleType[] obstacleTypes, float groundY)
+    public ObstacleSpawner(ObstacleType[] obstacleTypes, float groundY)
     {
         this.obstacleTypes = obstacleTypes;
         this.groundY = groundY;
@@ -29,16 +29,16 @@ class ObstacleSpawner
 
         currentSpeed = 5f;
         maxSpeed = 10f;
-        acceleration = 0.1f;    
+        acceleration = 0.1f;
 
         minGap = 70; //in frames
         maxGap = 100;
-        distanceToNextSpawn = 300;  
+        distanceToNextSpawn = 300;
 
         canSpawn = true;
     }
 
-    public void Update(GameTime gameTime) 
+    public void Update(GameTime gameTime)
     {
         //speeds the game 
         currentSpeed += acceleration * (float)gameTime.ElapsedGameTime.TotalSeconds;
@@ -55,7 +55,7 @@ class ObstacleSpawner
         {
             SpawnObstacle();
 
-            
+
             distanceToNextSpawn = currentSpeed * (minGap + (float)random.NextDouble() * (maxGap - minGap));
         }
 
@@ -72,11 +72,11 @@ class ObstacleSpawner
     }
 
     private void SpawnObstacle()
-{
-    //pick a random obstacle type (2 of 6 are flying)
-    ObstacleType type = obstacleTypes[random.Next(0, obstacleTypes.Length)];
-    obstacles.Add(new Obstacle(type, 820, groundY));
-}
+    {
+        //pick a random obstacle type (2 of 6 are flying)
+        ObstacleType type = obstacleTypes[random.Next(0, obstacleTypes.Length)];
+        obstacles.Add(new Obstacle(type, 820, groundY));
+    }
 
     public bool CheckCollision(Rectangle playerBounds)
     {
@@ -98,7 +98,7 @@ class ObstacleSpawner
             obstacle.Draw(spriteBatch);
         }
     }
-    
+
     public float GetSpeed()
     {
         return currentSpeed;
