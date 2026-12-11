@@ -17,6 +17,7 @@ class ObstacleSpawner
     private float distanceToNextSpawn;
     private float minGap;
     private float maxGap;
+    private bool canSpawn;
 
     public ObstacleSpawner( ObstacleType[] obstacleTypes, float groundY)
     {
@@ -30,9 +31,11 @@ class ObstacleSpawner
         maxSpeed = 10f;
         acceleration = 0.1f;    
 
-        minGap = 400; //in pixels
-        maxGap = 700;
+        minGap = 70; //in frames
+        maxGap = 100;
         distanceToNextSpawn = 300;  
+
+        canSpawn = true;
     }
 
     public void Update(GameTime gameTime) 
@@ -48,10 +51,12 @@ class ObstacleSpawner
 
         distanceToNextSpawn -= currentSpeed;
 
-        if (distanceToNextSpawn <= 0)
+        if (distanceToNextSpawn <= 0 && canSpawn)
         {
             SpawnObstacle();
-            distanceToNextSpawn = minGap + (float)random.NextDouble() * (maxGap - minGap);
+
+            
+            distanceToNextSpawn = currentSpeed * (minGap + (float)random.NextDouble() * (maxGap - minGap));
         }
 
 
@@ -97,5 +102,10 @@ class ObstacleSpawner
     public float GetSpeed()
     {
         return currentSpeed;
+    }
+
+    public void StopSpawning()
+    {
+        canSpawn = false;
     }
 }

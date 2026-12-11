@@ -27,6 +27,11 @@ class ScoreManager
         return (int)(distance / 10f);
     }
 
+    public float GetDistanceInPixels()
+    {
+        return distance;
+    }
+
     public int GetGemCount()
     {
         return gemCount;

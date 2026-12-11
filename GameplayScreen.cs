@@ -23,9 +23,13 @@ class GameplayScreen
     private int targetDistance; //to reach village
     private bool hasWon;
 
+    private Texture2D trexTexture;
+    private TRex trex;
+    private Village village;
 
 
-    public GameplayScreen(Texture2D pixel, float groundY, PixelFont textFont, PixelFont numberFont, ObstacleType[] obstacleTypes, Texture2D tileset, Background background, AudioManager audio)
+
+    public GameplayScreen(Texture2D pixel, float groundY, PixelFont textFont, PixelFont numberFont, ObstacleType[] obstacleTypes, Texture2D tileset, Background background, AudioManager audio, Texture2D trexTexture)
     {
         this.pixel = pixel;
         this.groundY = groundY;
@@ -36,6 +40,8 @@ class GameplayScreen
         ground = new Ground(tileset, groundY);
         this.background = background;
         this.audio = audio;
+        this.trexTexture = trexTexture;
+        village = new Village(tileset, groundY);
 
         scoreManager = new ScoreManager();
         targetDistance = 3000;
@@ -44,9 +50,11 @@ class GameplayScreen
 
     public void Reset()
     {
-        player = new Player(pixel, new Vector2(120, groundY - 110), groundY, selectedCharacter, audio);
+        player = new Player(pixel, new Vector2(200, groundY - 110), groundY, selectedCharacter, audio);
         obstacleSpawner = new ObstacleSpawner(obstacleTypes, groundY);
         
+        trex = new TRex(trexTexture, groundY);
+
         isGameOver = false;
 
         scoreManager.Reset();
@@ -62,11 +70,20 @@ class GameplayScreen
             obstacleSpawner.Update(gameTime);
             ground.Update(obstacleSpawner.GetSpeed());
 
+            trex.Update(gameTime);
+
+            //no new obstacles in last 100m
+            if (targetDistance - scoreManager.GetDistance() < 100)
+            {
+                obstacleSpawner.StopSpawning();
+            }
+
             scoreManager.AddDistance(obstacleSpawner.GetSpeed()); //take how much the world moved as the distance of the player
 
             if (obstacleSpawner.CheckCollision(player.GetBounds()))
             {
                 isGameOver = true;
+                trex.Roar();
             }
 
             if(scoreManager.GetDistance() >= targetDistance)
@@ -92,22 +109,27 @@ class GameplayScreen
     }
 
     public void Draw(SpriteBatch spriteBatch)
-    {   
+{
         background.Draw(spriteBatch);
         ground.Draw(spriteBatch);
 
-        player.Draw(spriteBatch);
+        //village comes closer while the distance left gets smaller
+        float villageX = 200 + (targetDistance * 10 - scoreManager.GetDistanceInPixels());
+        village.Draw(spriteBatch, villageX);
+
         obstacleSpawner.Draw(spriteBatch);
+        player.Draw(spriteBatch);
+        trex.Draw(spriteBatch);
 
         scoreManager.Draw(spriteBatch, textFont, numberFont);
 
-        // distance left to home, top right
+        //distance left to home
         int distanceLeft = targetDistance - scoreManager.GetDistance();
         if (distanceLeft < 0)
         {
             distanceLeft = 0;
         }
-        string label = "M TO HOME";
+        string label = "meters left to home";
         string number = distanceLeft.ToString();
         textFont.DrawString(spriteBatch, label, new Vector2(780 - textFont.MeasureWidth(label, 1f), 20), 1f, Color.White);
         numberFont.DrawString(spriteBatch, number, new Vector2(780 - numberFont.MeasureWidth(number, 1f), 44), 1f, Color.White);

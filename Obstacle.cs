@@ -69,6 +69,6 @@ class Obstacle
     public bool IsOffScreen()
     {
         // -100 because the sprite can be wider than the hitbox
-        return position.X + width < -100;
+        return position.X + width < 90;
     }
 }
